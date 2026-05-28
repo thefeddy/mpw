@@ -35,4 +35,13 @@ export class UsersController {
         await this.usersService.deactivate(req.user.id);
         return { success: true };
     }
+
+    @UseGuards(JwtAuthGuard)
+    @ApiOperation({ summary: `Get User's Profile` })
+    @Get('/profile/')
+    async profile(
+        @Request() req: any
+    ): Promise<any> {
+        return await this.usersService.getProfile(req?.user.id);
+    }
 }

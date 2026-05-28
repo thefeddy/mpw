@@ -12,6 +12,12 @@ export class LibraryService {
         private readonly libraryRepo: Repository<LibraryItem>,
     ) { }
 
+    async findById(mediaId: number): Promise<any> {
+        return this.libraryRepo.findOne({
+            where: { mediaId },
+        });
+    }
+
     async getList(query: { userId?: number; communityId?: number }) {
         const where: any = {};
 

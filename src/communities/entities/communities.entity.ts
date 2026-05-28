@@ -43,7 +43,7 @@ export class Community {
     @Column({ default: false })
     private?: boolean;
 
-    @Column({ nullable: true })
+    @Column({ nullable: true, select: false })
     discord_webhook?: string;
 
     @Column({ nullable: true })

@@ -17,7 +17,10 @@ export class UsersService {
     }
 
     async getProfile(id: number): Promise<UserRO> {
-        const user = await this.userRepository.findOne({ where: { id } });
+        const user = await this.userRepository.findOne({
+            where: { id },
+            relations: ['communities']
+        });
 
         if (!user) {
             throw new NotFoundException('User not found');
@@ -29,6 +32,7 @@ export class UsersService {
             display_name: user.display_name,
             discord_id: user.discord_id,
             joined: user.joined,
+            communities: user.communities
         };
     }
 

@@ -8,4 +8,5 @@ export class UserRO {
     superuser?: boolean;
     staff?: boolean;
     photo?: string;
+    communities?: Array<object>;
 }

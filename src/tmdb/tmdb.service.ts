@@ -9,7 +9,7 @@ export class TmdbService {
 
     constructor(private readonly http: HttpService) { }
 
-    // Centralized request method
+
     async get(path: string, params: Record<string, any> = {}) {
         const url = `${this.baseUrl}${path}`;
         const { data } = await firstValueFrom(

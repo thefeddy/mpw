@@ -19,4 +19,15 @@ export class SearchService {
             pagination: { total: data.total_pages, current: data.page },
         };
     }
+
+    async getTmdbTrending() {
+        const data = await this.tmdbService.get(`trending/movie/week`, {
+            language: 'en-US',
+            include_adult: 'false',
+        });
+
+        return {
+            results: data.results,
+        };
+    }
 }
